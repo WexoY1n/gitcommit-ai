@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitCommit AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">DTS114TC Software Component</p>
+        <h1>GitCommit AI</h1>
+        <p class="subtitle">An AI-powered meta-software development tool that analyses Git diffs and generates validated Conventional Commit messages.</p>
+        <div class="status" id="statusBox">Checking API mode...</div>
+      </div>
+      <img src="{{ url_for('static', filename='generated_pipeline.svg') }}" alt="Generated AI pipeline diagram">
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-header">
+          <h2>Input Git diff</h2>
+          <button id="sampleBtn" type="button">Load sample</button>
+        </div>
+        <label for="ticket">Ticket ID optional</label>
+        <input id="ticket" placeholder="e.g. DTS114-01">
+        <label for="diffInput">Git diff</label>
+        <textarea id="diffInput" spellcheck="false" placeholder="Paste git diff here..."></textarea>
+        <button id="generateBtn" type="button">Generate Commit Message</button>
+      </div>
+
+      <div class="panel result-panel">
+        <h2>AI Output</h2>
+        <div id="errorBox" class="error" hidden></div>
+        <div class="result-card">
+          <p class="label">Commit message</p>
+          <pre id="messageOutput">No message generated yet.</pre>
+          <button id="copyBtn" type="button">Copy message</button>
+        </div>
+        <div class="grid">
+          <div><span>Mode</span><strong id="modeOutput">-</strong></div>
+          <div><span>Confidence</span><strong id="confidenceOutput">-</strong></div>
+          <div><span>Files</span><strong id="filesOutput">-</strong></div>
+          <div><span>Changes</span><strong id="changesOutput">-</strong></div>
+        </div>
+        <p class="label">Rationale</p>
+        <p id="rationaleOutput" class="rationale">The rationale will appear here after generation.</p>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
