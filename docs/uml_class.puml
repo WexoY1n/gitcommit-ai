@@ -1,0 +1,29 @@
+@startuml
+class FlaskApp {
+  +create_app()
+  +GET /api/health
+  +POST /api/commit
+}
+class CommitAIEngine {
+  +generate(diff_text, ticket)
+  -_try_llm(diff_text, analysis, ticket)
+  -_fallback(analysis, ticket)
+  -_analyse_diff(diff_text)
+}
+class OpenAICompatibleClient {
+  +configured
+  +generate_commit_json(diff_text, ticket)
+}
+class CommitResult {
+  commit_type
+  scope
+  summary
+  message
+  confidence
+  rationale
+  ai_mode
+}
+FlaskApp --> CommitAIEngine
+CommitAIEngine --> OpenAICompatibleClient
+CommitAIEngine --> CommitResult
+@enduml

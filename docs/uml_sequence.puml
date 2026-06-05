@@ -1,0 +1,23 @@
+@startuml
+actor Developer
+participant "Website" as UI
+participant "Flask API" as API
+participant "CommitAIEngine" as Engine
+participant "School LLM API" as LLM
+participant "Fallback Rules" as Rules
+
+Developer -> UI: paste Git diff and click Generate
+UI -> API: POST /api/commit
+API -> Engine: generate(diff, ticket)
+alt API key configured
+  Engine -> LLM: structured JSON prompt
+  LLM --> Engine: JSON commit suggestion
+  Engine -> Engine: validate format
+else no key or invalid output
+  Engine -> Rules: analyse files and keywords
+  Rules --> Engine: deterministic commit message
+end
+Engine --> API: CommitResult JSON
+API --> UI: message, confidence, rationale
+UI --> Developer: display result
+@enduml

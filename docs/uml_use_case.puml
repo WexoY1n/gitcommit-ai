@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor Developer
+rectangle "GitCommit AI" {
+  usecase "Paste Git diff" as UC1
+  usecase "Generate commit message" as UC2
+  usecase "Validate Conventional Commit" as UC3
+  usecase "View rationale and confidence" as UC4
+}
+Developer --> UC1
+Developer --> UC2
+UC2 --> UC3
+UC2 --> UC4
+@enduml

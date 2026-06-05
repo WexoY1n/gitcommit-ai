@@ -1,0 +1,17 @@
+@startuml
+start
+:Developer pastes Git diff;
+:Flask API validates JSON input;
+if (LLM API configured?) then (yes)
+  :Send structured prompt to LLM;
+  if (Valid Conventional Commit?) then (yes)
+    :Return LLM-generated message;
+  else (no)
+    :Use deterministic fallback;
+  endif
+else (no)
+  :Use deterministic fallback;
+endif
+:Display message, confidence, rationale;
+stop
+@enduml
